@@ -6,7 +6,11 @@
 
 **[在线漫游](https://jasonhuangzc.github.io/hkustgz-3d/)** · [水畔夜景](https://jasonhuangzc.github.io/hkustgz-3d/#view=水畔灯影&night=1) · [黑天鹅](https://jasonhuangzc.github.io/hkustgz-3d/#view=黑天鹅&night=0)
 
-[![港科广校园日夜对照](./作品/日夜对照.jpg)](https://jasonhuangzc.github.io/hkustgz-3d/)
+**[▶ 播放《夜尽天明》 · 30 秒](https://jasonhuangzc.github.io/hkustgz-3d/film.html)**　[下载 1080p 配乐原片](https://github.com/Jasonhuangzc/hkustgz-3d/releases/download/v2026.12.12/hkustgz-dawn.mp4)
+
+[![点击播放《夜尽天明》，从图书馆双拱的灯影到红鸟广场的晨光](./hosting/dawn.jpg)](https://jasonhuangzc.github.io/hkustgz-3d/film.html)
+
+从图书馆双拱的灯影出发，在行政楼水畔看天色渐明，跟随黑天鹅游过河心，再从红鸟广场升至校园上空。全片由校园三维模型逐帧渲染，配乐为原创器乐曲《河涌晨光》。
 
 [星巴克外景](https://jasonhuangzc.github.io/hkustgz-3d/#view=星巴克&night=1) · [日夜滑动对照](https://jasonhuangzc.github.io/hkustgz-3d/lighting.html) · [升级前后](https://jasonhuangzc.github.io/hkustgz-3d/compare.html) · [下载 45 秒漫游](https://github.com/Jasonhuangzc/hkustgz-3d/releases/latest/download/hkustgz.mp4)
 

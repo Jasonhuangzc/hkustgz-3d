@@ -8,7 +8,7 @@ URL='https://jasonhuangzc.github.io/hkustgz-3d/'
 DOWNLOAD=f'https://github.com/{REPO}/releases/latest/download/'
 BASE=['.gitignore','LICENSE','LICENSE-ASSETS.md','README.md','README.en.md','开发说明.md','requirements.txt','package.json','package-lock.json']
 DOCS=['使用说明.md','资料与精度.md','日夜对照.jpg','校园近景.jpg','升级前后.jpg','日夜对照.html','升级前后.html','黑天鹅光线追踪.png']
-HOST=['publish.py','portable.py','gallery.html','loader.js','online.html','share.html','site.mjs','test.mjs','campus.svg','icon.svg','cover.png','更新展示站.command','展示站使用说明.md','港科广三维校园二维码.png','港科广三维校园分享卡.png']
+HOST=['film.html','publish.py','portable.py','gallery.html','loader.js','online.html','share.html','site.mjs','test.mjs','campus.svg','icon.svg','cover.png','更新展示站.command','展示站使用说明.md','港科广三维校园二维码.png','港科广三维校园分享卡.png']
 def files():
     result={}
     def add(filename,path):
@@ -22,7 +22,7 @@ def files():
             raise ValueError('检测到本地路径或敏感信息 '+filename)
         result[filename]=data
     for item in json.loads((ROOT/'build/site-files.json').read_text()):
-        if not re.fullmatch(r'([a-zA-Z0-9.-]+|(?:gallery|earlier)/[0-9]{2}-[^/]+[.]jpg)',item):raise ValueError(item)
+        if not re.fullmatch(r'(hosting/dawn[.](?:mp4|jpg)|[a-zA-Z0-9.-]+|(?:gallery|earlier)/[0-9]{2}-[^/]+[.]jpg)',item):raise ValueError(item)
         add(item,ROOT/'build/site'/item)
     paths=[ROOT/f for f in BASE]+[ROOT/'hosting'/f for f in HOST]+[ROOT/'作品'/f for f in DOCS]
     paths.extend(f for f in (ROOT/'src').iterdir() if f.suffix in ('.py','.js','.mjs','.html','.sh','.json') or f.name in ('cover.jpg','human_forms.npz'))

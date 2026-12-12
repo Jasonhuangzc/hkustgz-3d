@@ -1,4 +1,13 @@
 <style>
+.filmLink{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;background:#173952;color:#fff;border-radius:11px;height:38px;padding:0 12px;font-size:14px}
+.filmLink svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.filmLink span{font-size:11px;opacity:.78}
+.filmLink:hover{background:#235677}
+.night .filmLink{background:#ffdda5;color:#192b4a}
+.night .filmLink:hover{background:#ffe8c1}
+@media(max-width:440px){.filmLink{font-size:13px;padding:0 10px;gap:5px}}
+@media(max-height:520px) and (max-width:560px){.filmLink span{display:none}}
+
 #shareCampus{color:#183c52;padding:22px 24px 20px;border:none;border-radius:18px;max-width:min(90vw,340px);max-height:92svh;background:#fffefa;text-align:center;box-shadow:0 8px 40px #102b3630}
 #shareCampus::backdrop{background:#0c233960;backdrop-filter:blur(3px)}
 #shareCampus h2{font-size:18px;margin:5px 22px 6px}

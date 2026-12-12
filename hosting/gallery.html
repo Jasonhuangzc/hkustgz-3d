@@ -7,6 +7,9 @@
 #cover #timeSwitch{margin-left:6px;color:#102440;background:#ffdda5}
 #cover b{font-weight:560;min-width:5em;font-size:15px}
 #cover a{color:#ffdfad;text-underline-offset:4px;margin-left:8px}
+#cover .watchEarly{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));display:flex;align-items:center;gap:6px;background:#071b38bc;border:1px solid #ffffff52;border-radius:12px;text-decoration:none;color:#ffe8c5;padding:9px 13px;font-size:13px}
+#cover .watchEarly svg{fill:currentColor;stroke:none;width:14px;height:14px}
+@media(max-width:370px){#cover .watchEarly{right:10px;font-size:12px;gap:4px;padding:8px}#cover .watchEarly span{display:none}}
 #cover [hidden]{display:none}
 #cover.still div{visibility:hidden}
 #cover.still div:after{animation:none}
@@ -17,6 +20,7 @@
 </style>
 <section id="cover" aria-label="校园外景预览">
 <h2>香港科技大学（广州）</h2>
+<a class="watchEarly" href="film.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>看短片<span>30 秒</span></a>
 <nav aria-label="预览机位">
 <button class="turn" aria-label="上一张预览" id="galleryPrev">‹</button>
 <b id="galleryName">水畔灯影</b>

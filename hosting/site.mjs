@@ -83,14 +83,23 @@ const script=asset('viewer',outputJS,'js');
 const share=text('hosting/online.html');
 const status=text('hosting/gallery.html').replace('GALLERY_LIST',JSON.stringify(gallery));
 const info='<meta name="robots" content="noindex,nofollow,noarchive"><meta property="og:title" content="漫游港科广 · 三维校园"><meta property="og:type" content="website"><meta property="og:url" content="https://jasonhuangzc.github.io/hkustgz-3d/"><meta property="og:image" content="https://jasonhuangzc.github.io/hkustgz-3d/preview.jpg"><meta property="og:description" content="从水畔灯影出发，漫游香港科技大学（广州）。非官方三维模型。"><link rel="icon" href="icon.svg">';
-const html=text('src/index.html').replace('<!--首屏预览-->',info+'<link rel="preload" href="preview.jpg" as="image" fetchpriority="high">')
+const filmLink='<a href="film.html" class="filmLink" aria-label="观看 30 秒校园短片夜尽天明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3q0-1.2 1.3-.55l14.2 8.6q1.25.8 0 1.7L7.3 21.5Q6 22.25 6 21Z"/></svg>看短片<span>30 秒</span></a>';
+const html=text('src/index.html')
+ .replace(/<button id="pins"[^>]*><\/button>/,button=>button+filmLink)
+ .replace('<!--首屏预览-->',info+'<link rel="preload" href="preview.jpg" as="image" fetchpriority="high">')
  .replace(/<div id="cover"[\s\S]*?<\/body>/,()=>status+share+'<script defer src="'+script+'" onerror="galleryFallback()"></script></body>')
  .replace('</small></aside>','<br>个人作品 © 2026 Jasonhuangzc · <a style="color:inherit" href="https://github.com/Jasonhuangzc/hkustgz-3d" target="_blank" rel="noopener">源码与模型许可</a></small></aside>');
 if(!html.includes('og:url')||!html.includes(script))throw Error('页面模板与打包器不一致');
-const files={'index.html':html,'share.html':text('hosting/share.html').replace('</head>',info+'</head>'),'robots.txt':'User-agent: *\nDisallow: /\n','.nojekyll':''};
+const files={'film.html':text('hosting/film.html'),'index.html':html,'share.html':text('hosting/share.html').replace('</head>',info+'</head>'),'robots.txt':'User-agent: *\nDisallow: /\n','.nojekyll':''};
 for(const [name,source] of Object.entries({'qr.png':'港科广三维校园二维码.png','card.png':'港科广三维校园分享卡.png','campus.svg':'campus.svg','icon.svg':'icon.svg','cover.png':'cover.png'}))files[name]=read('hosting/'+source);
 for(const [name,content] of Object.entries(files))fs.writeFileSync(output+'/'+name,content);
 const manifest=[...Object.keys(files),script,specs.meta,...parts,specs.images,...gallery.flatMap(([,d,n])=>[d,n])];
+// 播放页独立于三维引擎。按下播放按钮时才请求影片。
+fs.mkdirSync(output+'/hosting',{recursive:true});
+for(const file of ['hosting/dawn.jpg','hosting/dawn.mp4']){
+  fs.copyFileSync(file,output+'/'+file);manifest.push(file);
+}
+if(!html.includes('class="filmLink"'))throw Error('三维页缺少影片入口');
 // 对照页的图片按需读取，不进入三维首页的下载队列。
 for(const [src,dest] of [['日夜对照','lighting.html'],['升级前后','compare.html']]){
  const source=text('作品/'+src+'.html').replaceAll('港科广三维校园.html','./').replaceAll('预览/','gallery/').replaceAll('上版机位/','earlier/').replaceAll('.png','.jpg');

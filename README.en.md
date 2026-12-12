@@ -6,7 +6,9 @@ An unofficial 3D model of the Phase I campus at the Hong Kong University of Scie
 
 **[Explore the campus](https://jasonhuangzc.github.io/hkustgz-3d/)** · [Waterfront at night](https://jasonhuangzc.github.io/hkustgz-3d/#view=水畔灯影&night=1) · [Black swans](https://jasonhuangzc.github.io/hkustgz-3d/#view=黑天鹅&night=0)
 
-[![The HKUST(GZ) campus by day and night](./作品/日夜对照.jpg)](https://jasonhuangzc.github.io/hkustgz-3d/)
+**[▶ 夜尽天明 · 30 秒](https://jasonhuangzc.github.io/hkustgz-3d/film.html)**　[1080p](https://github.com/Jasonhuangzc/hkustgz-3d/releases/download/v2026.12.12/hkustgz-dawn.mp4)
+
+[![夜尽天明 · 港科广校园短片](./hosting/dawn.jpg)](https://jasonhuangzc.github.io/hkustgz-3d/film.html)
 
 ## Features
 
