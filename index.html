@@ -158,9 +158,12 @@ body.night .sep{background:#8fa6c566}
    by('retry').hidden=false;by('retry').href=location.href;
    by('retry').onclick=e=>{e.preventDefault();location.reload()};
  };
- const watchdog=setTimeout(()=>{if(!c.classList.contains('still'))window.galleryFallback('加载较慢，可先浏览外景')},38000);
+ window.lastCampusPacket=performance.now();
+ const watchdog=setInterval(()=>{
+   if(!c.classList.contains('still')&&performance.now()-window.lastCampusPacket>46000)window.galleryFallback('连接暂时中断，可先浏览外景');
+ },5000);
  addEventListener('campus-ready',()=>{
-    clearTimeout(watchdog);ui.inert=false;performance.mark('campus-ready');
+    clearInterval(watchdog);ui.inert=false;performance.mark('campus-ready');
     setTimeout(()=>{if(c.classList.contains('loaded'))c.style.setProperty('--poster','none')},480);
  });
  by('scene').addEventListener('webglcontextlost',()=>window.galleryFallback('图形资源不足，可浏览外景'));
@@ -212,4 +215,4 @@ body.night .sep{background:#8fa6c566}
  };
 })();
 </script>
-<script defer src="viewer-0c90226b36568038.js" onerror="galleryFallback()"></script></body></html>
+<script defer src="viewer-a67077a8344f5f5e.js" onerror="galleryFallback()"></script></body></html>

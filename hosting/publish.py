@@ -59,6 +59,14 @@ def stage(work,bundle):
     if not (work/'.git').is_dir() or git(work,'remote','get-url','origin')!=REMOTE or git(work,'status','--porcelain'):
         raise ValueError('仅接受原始站点的干净克隆')
     old=set(git(work,'ls-files').splitlines())
+    # 部署期间，缓存的旧首页可能继续请求上一版脚本和数据。
+    previous=(work/'index.html').read_text()
+    for file in old:
+        if re.fullmatch(r'viewer-[0-9a-f]{16}[.]js',file) and file in previous:
+            previous+=(work/file).read_text()
+    for file in old-set(bundle):
+        if re.fullmatch(r'(?:mesh|photo|viewer|layout|surfaces)-[0-9a-f]{16}[.](?:js|json|bin|jpg)',file) and file in previous:
+            bundle[file]=(work/file).read_bytes()
     extra=old-set(bundle)
     if any(not re.fullmatch(r'(?:mesh|photo|viewer|layout|surfaces)-[0-9a-f]{16}[.](?:js|json|bin|jpg)',k) for k in extra):
         raise ValueError('出现清单外文件，请核对 '+str(extra))

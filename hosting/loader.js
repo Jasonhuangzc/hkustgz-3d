@@ -2,16 +2,46 @@
 import {gunzipSync} from 'fflate';
 const stage=document.getElementById('stage');
 const specs=CAMPUS_FILES;
+// 只在连接停滞时重试。对慢速移动网络，下载大于 26 秒也能保留已接收的字节。
+const progress=new Map();
+let percent=-1;
+function received(url,bytes){
+ progress.set(url,Math.max(progress.get(url)||0,bytes));
+ const sum=Array.from(progress.values()).reduce((a,b)=>a+b,0);
+ const next=Math.min(95,Math.floor(95*sum/specs.size));
+ if(next!==percent){
+   percent=next;
+   if(!document.querySelector('#cover.still'))stage.textContent='正在载入三维校园　'+percent+'%';
+ }
+ window.lastCampusPacket=performance.now();
+}
 const read=async url=>{
- for(let i=0;i<2;i++){
+ for(let attempt=0;attempt<2;attempt++){
+   const abort=new AbortController();
+   let timer;
+   const watch=()=>{clearTimeout(timer);timer=setTimeout(()=>abort.abort(),42000)};
    try{
-     const abort=new AbortController(), timer=setTimeout(()=>abort.abort(),26000);
-     try{
-       const r=await fetch(url,{signal:abort.signal,cache:i?'reload':'default'});
-       if(!r.ok)throw Error(url+' '+r.status);
-       return await r.arrayBuffer();
-     }finally{clearTimeout(timer)}
-   }catch(err){if(i)throw err}
+     watch();
+     const response=await fetch(url,{signal:abort.signal,cache:attempt?'reload':'default'});
+     if(!response.ok)throw Error(url+' '+response.status);
+     if(!response.body?.getReader){
+       clearTimeout(timer);
+       const file=await response.arrayBuffer();received(url,file.byteLength);return file;
+     }
+     const reader=response.body.getReader(), chunks=[];
+     let size=0;
+     while(true){
+       watch();
+       const {done,value}=await reader.read();
+       if(done)break;
+       chunks.push(value);size+=value.byteLength;received(url,size);
+     }
+     const bytes=new Uint8Array(size);
+     let pos=0;
+     for(const chunk of chunks){bytes.set(chunk,pos);pos+=chunk.byteLength}
+     return bytes.buffer;
+   }catch(err){if(attempt)throw err}
+   finally{clearTimeout(timer)}
  }
 };
 function unpack(parts,data){
@@ -40,17 +70,10 @@ async function start(){
  if(!canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})){
    window.galleryFallback('此浏览器不支持三维显示，可浏览外景');return;
  }
- let total=0;
- const get=async url=>{
-   const file=await read(url);
-   total+=file.byteLength;
-   stage.textContent='正在载入三维校园　'+Math.round(95*total/specs.size)+'%';
-   return file;
- };
  const dec=new TextDecoder();
- const meta=get(specs.meta).then(buf=>JSON.parse(dec.decode(buf)));
- const terrain=Promise.all([Promise.all(specs.parts.map(get)),meta]).then(([parts,[data]])=>decode(parts,data));
- const textures=get(specs.images).then(file=>{
+ const meta=read(specs.meta).then(buf=>JSON.parse(dec.decode(buf)));
+ const terrain=Promise.all([Promise.all(specs.parts.map(read)),meta]).then(([parts,[data]])=>decode(parts,data));
+ const textures=read(specs.images).then(file=>{
    const buf=new Uint8Array(file),offset=buf.indexOf(10);
    const index=JSON.parse(dec.decode(buf.subarray(0,offset)));
    const result={};let pos=offset+1;
