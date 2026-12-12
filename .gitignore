@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+build/
+ref/
+__pycache__/
+*.blend1
+.DS_Store
+/港科广三维校园完整包.zip
+/作品/港科广漫游.mp4

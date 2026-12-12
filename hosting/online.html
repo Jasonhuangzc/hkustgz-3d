@@ -1,0 +1,45 @@
+<style>
+#shareCampus{color:#183c52;padding:22px 24px 20px;border:none;border-radius:18px;max-width:min(90vw,340px);max-height:92svh;background:#fffefa;text-align:center;box-shadow:0 8px 40px #102b3630}
+#shareCampus::backdrop{background:#0c233960;backdrop-filter:blur(3px)}
+#shareCampus h2{font-size:18px;margin:5px 22px 6px}
+#shareCampus p{font-size:13px;color:#516d7c;margin:0}
+#shareCampus img{display:block;max-width:100%;margin:14px auto;width:min(53vw,209px,42svh);border-radius:10px}
+#shareCampus section{display:flex;gap:8px;justify-content:center}
+#shareCampus a,#shareCampus section button{display:flex;flex:1;align-items:center;justify-content:center;border-radius:10px;text-decoration:none;padding:0 13px;height:42px;background:#e6eff0;color:#133e58;white-space:nowrap}
+#shareCampus section button{background:#113e58;color:white}
+#shareCampus .close{position:absolute;right:4px;top:4px}
+@media(max-width:360px){#shareCampus{padding-inline:14px}#shareCampus a,#shareCampus section button{padding-inline:10px}}
+@media(min-width:761px) and (max-width:805px){#tools{gap:1px;left:10px}}
+@media(max-height:520px){#shareCampus img{width:35svh;margin:6px auto}}
+</style>
+<dialog id="shareCampus" aria-labelledby="shareTitle">
+  <button class="close" aria-label="关闭分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  <h2 id="shareTitle">分享三维校园</h2>
+  <p>扫码打开香港科技大学（广州）三维校园</p>
+  <img alt="校园模型二维码" loading="lazy" src="qr.png">
+  <section><button aria-live="polite">复制链接</button><a href="card.png" download="港科广三维校园分享卡.png">保存分享卡</a></section>
+</dialog>
+<script>
+(()=>{
+ const dialog=document.getElementById('shareCampus');
+ const trigger=document.createElement('button');
+ trigger.title='分享校园';
+ trigger.setAttribute('aria-label',trigger.title);
+ trigger.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>';
+ document.querySelector('#tools')?.append(trigger);
+ const copy=dialog.querySelector('section button');
+ trigger.onclick=()=>dialog.showModal?dialog.showModal():location.assign('share.html');
+ dialog.querySelector('.close').onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{if(e.target===dialog) {
+     const r=dialog.getBoundingClientRect();
+     if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+ }});
+ dialog.onkeydown=e=>e.stopPropagation();
+ dialog.onclose=()=>copy.textContent='复制链接';
+ copy.onclick=async()=>{
+    const url=document.querySelector('meta[property="og:url"]').content;
+    try { await navigator.clipboard.writeText(url); copy.textContent='已复制' }
+    catch { window.prompt('复制三维校园链接',url) }
+ };
+})();
+</script>

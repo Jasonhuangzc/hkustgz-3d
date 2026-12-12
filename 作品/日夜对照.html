@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日夜对照 · 香港科技大学（广州）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8f4ff;background:#091728;font:15px "PingFang SC","Microsoft YaHei",sans-serif;min-height:100dvh;display:grid;place-items:center;line-height:1.55}
+main{width:min(calc(100vw - 60px),calc((100dvh - 174px)*1.6),1536px);min-width:min(92vw,470px);padding-block:18px}header,footer,nav,button,a,label{display:flex;align-items:center}header,footer{justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:21px;font-weight:650;letter-spacing:.03em;margin:0}
+h1 span{font-size:14px;font-weight:400;border-left:1px solid #3b5268;margin-left:14px;padding-left:18px;color:#b7cbe1;letter-spacing:.12em}
+a{gap:10px;color:#f2d497;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+figure{position:relative;margin:18px 0;border-radius:12px;overflow:hidden;isolation:isolate;aspect-ratio:8/5;width:100%;user-select:none;background:#152841;--split:50%;transition:opacity .18s}
+figure.waiting{opacity:.34}figure img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#after{clip-path:inset(0 0 0 var(--split))}
+input{width:100%;height:100%;margin:0;position:absolute;inset:0;cursor:ew-resize;opacity:0;z-index:4;touch-action:pan-y}
+figure:focus-within{outline:2px solid #f6d691;outline-offset:4px}
+label{position:absolute;top:4%;gap:8px;justify-content:center;color:#102335;left:2.6%;font-weight:560;font-size:clamp(12px,1.16vw,19px);padding:.37em .88em;border-radius:24px;background:#fffffff0;box-shadow:0 2px 20px #06121a2b}
+label.right{left:auto;right:2.6%;color:#ffdfa6;background:#08182edb;border:1px solid #ffffff36}
+svg{width:1.24em;height:1.24em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#seam{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#fffbefdd;transform:translateX(-1px);box-shadow:0 0 8px #00173955}
+#seam i{position:absolute;display:grid;place-items:center;border-radius:50%;left:1px;top:48%;width:2.6em;height:2.6em;background:#fff9f2;color:#13293e;transform:translate(-50%,-50%);box-shadow:0 3px 10px #0b213644}
+#seam svg{width:66%;height:66%}
+nav{gap:6px;flex-wrap:wrap}button{font:inherit;padding:7px 11px;border:0;border-radius:48px;color:#c2d5e7;background:transparent;cursor:pointer;white-space:nowrap}
+button:hover{background:#1d344f;color:#fff}button[aria-pressed=true]{background:#f2d59c;color:#112338;font-weight:600}
+small{color:#9bb1cc;font-size:13px}
+@media (max-width:760px){main{width:94vw}header{gap:8px}h1{font-size:16px}h1 span{font-size:12px;margin-left:5px;padding-left:8px}a{font-size:12px;gap:3px}figure{margin:12px 0;border-radius:7px}button{font-size:13px;padding:6px 10px}footer{justify-content:center}nav{justify-content:center;gap:2px}#seam i{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><h1>香港科技大学（广州）<span>日夜对照</span></h1><a href="港科广三维校园.html">查看同一机位 <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></header>
+<figure aria-label="同一机位的白天和夜间渲染对照">
+<img id="before" alt="白天"><img id="after" alt="夜晚">
+<label for="range"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>白天</label>
+<label class="right" for="range"><svg viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 1 1-10.7-11 9.2 9.2 0 0 0 10.7 11Z"/></svg>夜晚</label>
+<div id="seam"><i><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4m8-8 4 4-4 4"/></svg></i></div>
+<input aria-label="白天画面所占百分比" id="range" type="range" value="50" min="0" max="100">
+</figure>
+<footer><nav aria-label="选择视角"></nav><small>拖动分界线，或用左右方向键对照</small></footer>
+</main>
+<script>
+const views=[['水畔灯影','09-水畔日光','10-水畔灯影'],['转角','25-活动中心转角','26-转角夜色'],['南门','27-体育馆南门','28-体育馆题字夜景'],['双拱','29-图书馆双拱','30-双拱灯影'],['木阶','31-木阶水岸','32-木阶水岸夜景'],['临水仰望','15-临水仰望','16-临水夜色'],['中轴','01-校园中轴','11-中轴夜景'],['河道','02-中央河道','12-河道夜景'],['红鸟日晷','03-红鸟日晷','13-红鸟夜景'],['体育馆','05-体育场馆','14-场馆夜景'],['校名牌','19-正门校名牌','20-校名牌夜景'],['浮雕','21-红鸟石刻','22-石刻夜景'],['星巴克','39-星巴克','40-星巴克夜景']];
+const view=document.querySelector('figure'),bar=document.querySelector('input'),nav=document.querySelector('nav');
+let sceneIndex=0;
+const divider=()=>{
+ const camera=['水畔灯影','活动中心转角','体育馆南门','图书馆双拱','木阶水岸','临水仰望','校园中轴','中央河道','红鸟日晷','体育馆','校名墙','石座浮雕','星巴克'][sceneIndex];
+ const conditions=new URLSearchParams({view:camera,night:bar.value<50?1:0});
+ document.querySelector('header a').href='港科广三维校园.html#'+conditions;
+ view.style.setProperty('--split',bar.value+'%');
+ const offset=1250/Math.max(50,view.clientWidth)*7.3;
+ view.querySelector('label').style.opacity=Math.min(1,Math.max(0,(bar.value-offset)/4));
+ view.querySelector('label.right').style.opacity=Math.min(1,Math.max(0,(100-bar.value-offset)/4));
+};
+bar.oninput=divider;
+let id=0;
+async function load(k){
+ const version=++id;
+ const [name,...paths]=views[k];
+ view.classList.add('waiting');
+ const pair=await Promise.all(paths.map(async p=>{const img=new Image();img.src='预览/'+p+'.png';await img.decode();return img}));
+ if(version!==id)return;
+ view.querySelectorAll('img').forEach((img,i)=>{img.src=pair[i].src;img.alt=name+(i?'夜景':'日景')});
+ nav.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===k));
+ sceneIndex=k;bar.value=50;divider();view.classList.remove('waiting');
+}
+views.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>load(i);nav.appendChild(b)});
+load(0);
+</script></body></html>

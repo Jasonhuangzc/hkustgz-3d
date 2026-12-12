@@ -1,0 +1,61 @@
+<style>
+#cover{--poster:url("preview.jpg");background-color:#102440;background-image:linear-gradient(0deg,#07152de3,transparent 36%,transparent 78%,#07152d6b),var(--poster);background-size:cover;background-position:center;color:#fff;font-size:14px;letter-spacing:.5px;z-index:12}
+#cover h2{position:absolute;top:max(24px,env(safe-area-inset-top));left:max(24px,env(safe-area-inset-left));margin:0;font-weight:600;font-size:clamp(16px,2vw,20px);text-shadow:0 1px 8px #00142c85}
+#cover nav{display:flex;align-items:center;gap:5px;background:#071b38b5;border:1px solid #e2edff4f;backdrop-filter:blur(14px);padding:5px;border-radius:16px;margin:0 0 16px}
+#cover button{font-size:14px;color:#fff;min-width:38px;height:38px}
+#cover button:hover{background:#fff2}
+#cover #timeSwitch{margin-left:6px;color:#102440;background:#ffdda5}
+#cover b{font-weight:560;min-width:5em;font-size:15px}
+#cover a{color:#ffdfad;text-underline-offset:4px;margin-left:8px}
+#cover [hidden]{display:none}
+#cover.still div{visibility:hidden}
+#cover.still div:after{animation:none}
+#cover.still{background-size:cover,contain;background-repeat:no-repeat}
+#cover small{font-size:13px;color:#f4f9ff;text-shadow:0 1px 4px #000}
+#cover .turn{font:24px/1 system-ui}
+@media(max-width:480px){#cover h2{left:16px}#cover nav{gap:1px}}
+</style>
+<section id="cover" aria-label="校园外景预览">
+<h2>香港科技大学（广州）</h2>
+<nav aria-label="预览机位">
+<button class="turn" aria-label="上一张预览" id="galleryPrev">‹</button>
+<b id="galleryName">水畔灯影</b>
+<button class="turn" aria-label="下一张预览" id="galleryNext">›</button>
+<button id="timeSwitch">看白天</button>
+</nav>
+<small><span role="status" id="stage">正在载入三维校园，可先浏览外景</span><a href="./" id="retry" hidden>重新载入</a></small>
+<div></div>
+</section>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ const c=by('cover'),gallery=GALLERY_LIST;
+ const hash=new URLSearchParams(location.hash.slice(1));
+ let idx=Math.max(0,gallery.findIndex(([n])=>hash.get('view')===n)),mode=hash.get('night')==='0'?0:1;
+ const update=(follow=true)=>{
+   const [name,day,dusk]=gallery[idx];
+   c.style.setProperty('--poster','url("'+(mode?dusk:day)+'")');
+   by('galleryName').textContent=name;
+   by('timeSwitch').textContent=mode?'看白天':'看夜景';
+   if(follow)history.replaceState(null,'','#'+new URLSearchParams({view:name,night:mode}));
+ };
+ by('galleryPrev').onclick=()=>{idx=(idx+gallery.length-1)%gallery.length;update()};
+ by('galleryNext').onclick=()=>{idx=(idx+1)%gallery.length;update()};
+ by('timeSwitch').onclick=()=>{mode=1-mode;update()};
+ update(false);
+ const ui=by('ui');ui.inert=true;
+ window.galleryFallback=(msg)=>{
+   c.classList.remove('loaded');c.classList.add('still');c.inert=false;ui.inert=true;
+   by('stage').textContent=msg||'暂时无法加载三维场景，可浏览外景';
+   by('retry').hidden=false;by('retry').href=location.href;
+   by('retry').onclick=e=>{e.preventDefault();location.reload()};
+ };
+ const watchdog=setTimeout(()=>{if(!c.classList.contains('still'))window.galleryFallback('加载较慢，可先浏览外景')},38000);
+ addEventListener('campus-ready',()=>{
+    clearTimeout(watchdog);ui.inert=false;performance.mark('campus-ready');
+    setTimeout(()=>{if(c.classList.contains('loaded'))c.style.setProperty('--poster','none')},480);
+ });
+ by('scene').addEventListener('webglcontextlost',()=>window.galleryFallback('图形资源不足，可浏览外景'));
+ addEventListener('error',e=>{if(!c.classList.contains('loaded')&&e.message)window.galleryFallback()});
+})();
+</script>
